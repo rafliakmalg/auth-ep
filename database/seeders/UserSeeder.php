@@ -10,7 +10,6 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        // Kata sandi contoh untuk lokal. Ganti sebelum dipakai di production.
         $user = User::firstOrCreate(['username' => 'admin'], [
             'name' => 'Admin',
             'password' => 'admin123',

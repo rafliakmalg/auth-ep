@@ -8,8 +8,6 @@ use Illuminate\Database\Seeder;
 class PermissionSeeder extends Seeder
 {
     /**
-     * Hanya izin milik auth-ep. Tambahkan izin project di sini, mis. 'event' => ['create', 'read'].
-     *
      * @var array<string, array<int, string>> resource => actions
      */
     private const CATALOG = [

@@ -17,7 +17,6 @@ class SeederTest extends TestCase
 
     public function test_default_seeder_creates_only_the_general_access_data(): void
     {
-        // Tanpa ProjectSeeder, supaya tes ini tetap berlaku di project turunan.
         $seeders = [PermissionSeeder::class, RoleSeeder::class, UserSeeder::class];
 
         $this->seed($seeders);

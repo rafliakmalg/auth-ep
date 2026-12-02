@@ -13,7 +13,6 @@ class RoleSeeder extends Seeder
         $admin = Role::firstOrCreate(['name' => 'admin'], ['label' => 'Admin']);
         $admin->permissions()->sync(Permission::pluck('id'));
 
-        // Role dasar tanpa izin; izinnya diatur per project.
         Role::firstOrCreate(['name' => 'user'], ['label' => 'User']);
     }
 }
