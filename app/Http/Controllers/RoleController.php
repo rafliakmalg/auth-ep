@@ -108,7 +108,8 @@ class RoleController extends Controller implements HasMiddleware
 
     public function destroy(Role $role): JsonResponse
     {
-        $role->delete();
+        // Transaksi: bila gagal di PostgreSQL, hanya bagian ini yang dibatalkan.
+        DB::transaction(fn () => $role->delete());
 
         return response()->json(['message' => __('index.deleted', ['resource' => __('index.role')])]);
     }
