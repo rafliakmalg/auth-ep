@@ -6,7 +6,7 @@ use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
-class UserSeeder extends Seeder
+class SunProjectUserSeeder extends Seeder
 {
     public function run(): void
     {

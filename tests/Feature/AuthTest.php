@@ -6,6 +6,7 @@ use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
 use App\Support\Jwt;
+use Database\Seeders\SunProjectSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -15,7 +16,7 @@ class AuthTest extends TestCase
 
     public function test_admin_token_stays_small_with_the_full_catalog(): void
     {
-        $this->seed();
+        $this->seed(SunProjectSeeder::class);
 
         $token = User::where('username', 'admin')->firstOrFail()->issueToken();
 
@@ -137,7 +138,7 @@ class AuthTest extends TestCase
 
     public function test_seeded_users_can_login_with_the_default_password(): void
     {
-        $this->seed();
+        $this->seed(SunProjectSeeder::class);
 
         foreach (['admin', 'supervisor', 'operator'] as $role) {
             $this->postJson('/api/auth/login', [
@@ -151,7 +152,7 @@ class AuthTest extends TestCase
 
     public function test_seeded_admin_has_every_permission_and_operator_has_no_access_management(): void
     {
-        $this->seed();
+        $this->seed(SunProjectSeeder::class);
 
         $total = Permission::count();
 

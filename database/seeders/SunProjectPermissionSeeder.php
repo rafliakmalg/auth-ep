@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use App\Models\Permission;
 use Illuminate\Database\Seeder;
 
-class PermissionSeeder extends Seeder
+class SunProjectPermissionSeeder extends Seeder
 {
     /**
      * @var array<string, array<int, string>> resource => actions

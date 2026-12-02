@@ -7,7 +7,7 @@ use App\Models\Role;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
-class RoleSeeder extends Seeder
+class SunProjectRoleSeeder extends Seeder
 {
     private const ACCESS_RESOURCES = ['permission', 'role', 'user'];
 
