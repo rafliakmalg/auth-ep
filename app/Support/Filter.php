@@ -79,7 +79,7 @@ class Filter
                 $value ? $query->whereNull($field) : $query->whereNotNull($field);
                 break;
             case 'like':
-                $query->where($field, 'like', '%'.addcslashes($value, '%_\\').'%');
+                $query->whereLike($field, '%'.addcslashes($value, '%_\\').'%');
                 break;
             case 'in':
                 $query->whereIn($field, explode(',', $value));

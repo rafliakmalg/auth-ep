@@ -1,6 +1,6 @@
 # auth-ep
 
-Service autentikasi: login, users, roles, permissions (RBAC), dan penerbit JWT RS256. Laravel 13, PHP 8.3+, MySQL.
+Service autentikasi: login, users, roles, permissions (RBAC), dan penerbit JWT RS256. Laravel 13, PHP 8.3+, PostgreSQL (ekstensi `pdo_pgsql`).
 
 ## Menjalankan di lokal
 
@@ -83,7 +83,7 @@ Untuk backend Laravel, salin `app/Support/Jwt.php` (cukup bagian `decode`), `con
 
 ## Tes
 
-Butuh database MySQL `auth_ep_testing`.
+Butuh database PostgreSQL `auth_ep_testing`.
 
 ```bash
 composer test

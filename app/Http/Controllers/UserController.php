@@ -37,9 +37,9 @@ class UserController extends Controller implements HasMiddleware
 
         if ($param['search']) {
             $query->where(function ($query) use ($param) {
-                $query->where('name', 'like', '%'.$param['search'].'%')
-                    ->orWhere('username', 'like', '%'.$param['search'].'%')
-                    ->orWhere('email', 'like', '%'.$param['search'].'%');
+                $query->whereLike('name', '%'.$param['search'].'%')
+                    ->orWhereLike('username', '%'.$param['search'].'%')
+                    ->orWhereLike('email', '%'.$param['search'].'%');
             });
         }
 

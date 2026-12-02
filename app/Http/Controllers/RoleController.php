@@ -37,8 +37,8 @@ class RoleController extends Controller implements HasMiddleware
 
         if ($param['search']) {
             $query->where(function ($query) use ($param) {
-                $query->where('label', 'like', '%'.$param['search'].'%')
-                    ->orWhere('name', 'like', '%'.$param['search'].'%');
+                $query->whereLike('label', '%'.$param['search'].'%')
+                    ->orWhereLike('name', '%'.$param['search'].'%');
             });
         }
 
