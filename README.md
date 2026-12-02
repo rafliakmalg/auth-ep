@@ -27,14 +27,11 @@ php artisan serve --port=8001
 
 ## Seeder
 
-| Perintah | Isi |
-|---|---|
-| `php artisan db:seed` | Umum: izin `permission`, `role`, `user`; role `admin` dan `user`; akun `admin` |
-| `php artisan db:seed --class=SunProjectSeeder` | Sun Logistic: izin gudang; role `admin`, `supervisor`, `operator`; akun dengan nama yang sama |
+`php artisan db:seed` membuat izin `permission`, `role`, `user`; role `admin` dan `user`; serta akun `admin`.
 
-Kata sandi akun contoh: `admin123`. Jangan dipakai di production.
+Data khusus project ditaruh di `database/seeders/ProjectSeeder.php` (kosong di base). Ia berjalan setelah izin dasar dan sebelum role, sehingga `admin` otomatis mendapat izin project.
 
-Pilih salah satu seeder per database. Seeder role menimpa izin role bawaan setiap kali dijalankan.
+Kata sandi akun contoh: `admin123`. Jangan dipakai di production. Seeder role menimpa izin role `admin` setiap kali dijalankan.
 
 ## Endpoint
 
@@ -53,10 +50,26 @@ Token ada di `data.token` pada respons login.
 
 ## Memakai di project baru
 
-1. Jalankan satu `auth-ep` untuk project itu, dengan database dan key sendiri.
-2. Tambahkan izin project di `database/seeders/PermissionSeeder.php` (format `resource.action`).
-3. Beri backend project **hanya public key**. Verifikasi token dilakukan lokal, tanpa memanggil `auth-ep`.
-4. Frontend login ke `auth-ep`, lalu mengirim token ke backend.
+Repo ini adalah base. Tiap project punya repo turunan sendiri, dengan database dan key sendiri. Buat repo kosong, lalu:
+
+```bash
+git clone https://github.com/rafliakmalg/auth-ep nama-auth
+cd nama-auth
+git remote rename origin upstream
+git remote add origin <url-repo-project>
+git push -u origin main
+```
+
+Mengambil pembaruan base:
+
+```bash
+git fetch upstream
+git merge upstream/main
+```
+
+Supaya merge tidak konflik, di repo turunan tambahkan file baru dan ubah hanya `ProjectSeeder.php`. Fitur khusus project jangan masuk ke base.
+
+Backend project hanya diberi **public key** dan memverifikasi token secara lokal. Frontend login ke service auth, lalu mengirim token ke backend.
 
 Klaim token: `sub`, `name`, `roles`, `permissions`, `iat`, `exp`.
 
